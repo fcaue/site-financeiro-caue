@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexus Infinity | Setor Financeiro</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>Nexus Infinity</h2>
+            <span>Financeiro</span>
+
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li class="active">
+                    <a href="#dashboard">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#receber">
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                        Contas a Receber
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#pagar">
+                        <i class="fa-solid fa-money-check-dollar"></i>
+                        Contas a Pagar
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#producao">
+                        <i class="fa-solid fa-industry"></i>
+                        Produção
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#relatorios">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Relatórios
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#configuracoes">
+                        <i class="fa-solid fa-gear"></i>
+                        Configurações
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </aside>
+
+    <!-- ========================= -->
+    <!-- CONTEÚDO -->
+    <!-- ========================= -->
+
+    <main>
+
+        <!-- TOPO -->
+
+        <header class="topbar">
+
+            <button id="menuButton">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="pesquisa">
+
+                <input
+                    type="text"
+                    placeholder="Pesquisar...">
+
+                <button>
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </div>
+
+            <div class="usuario">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                <div>
+
+                    <h4>Administrador</h4>
+
+                    <span>Nexus Infinity</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ========================= -->
+        <!-- DASHBOARD -->
+        <!-- ========================= -->
+
+        <section id="dashboard">
+
+            <h1>Dashboard Financeiro</h1>
+
+            <p>
+                Visão geral da situação financeira da empresa.
+            </p>
+
+            <div class="cards">
+
+                <div class="card receita">
+
+                    <i class="fa-solid fa-sack-dollar"></i>
+
+                    <h3>Receita Total</h3>
+
+                    <h2 id="receitaTotal">
+                        R$ 0,00
+                    </h2>
+
+                </div>
+
+                <div class="card despesa">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <h3>Despesas</h3>
+
+                    <h2 id="despesaTotal">
+                        R$ 0,00
+                    </h2>
+
+                </div>
+
+                <div class="card lucro">
+
+                    <i class="fa-solid fa-coins"></i>
+
+                    <h3>Lucro Líquido</h3>
+
+                    <h2 id="lucroLiquido">
+                        R$ 0,00
+                    </h2>
+
+                </div>
+
+                <div class="card pagar">
+
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+
+                    <h3>Contas a Pagar</h3>
+
+                    <h2 id="contasPagar">
+                        0
+                    </h2>
+
+                </div>
+
+                <div class="card receber">
+
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+
+                    <h3>Contas a Receber</h3>
+
+                    <h2 id="contasReceber">
+                        0
+                    </h2>
+
+                </div>
+
+                <div class="card producao">
+
+                    <i class="fa-solid fa-recycle"></i>
+
+                    <h3>Custo Produção</h3>
+
+                    <h2 id="custoProducao">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <!-- Gráficos -->
+
+            <div class="graficos">
+
+                <div class="grafico">
+
+                    <h2>
+
+                        Receitas x Despesas
+
+                    </h2>
+
+                    <canvas id="graficoFinanceiro"></canvas>
+
+                </div>
+
+                <div class="grafico">
+
+                    <h2>
+
+                        Fluxo Mensal
+
+                    </h2>
+
+                    <canvas id="graficoMensal"></canvas>
+
+                </div>
+
+            </div>
+
+            <!-- Últimas movimentações -->
+
+            <div class="movimentacoes">
+
+                <h2>
+
+                    Últimas Movimentações
+
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Data</th>
+
+                            <th>Descrição</th>
+
+                            <th>Tipo</th>
+
+                            <th>Valor</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="ultimasMovimentacoes">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+        <!-- ===================================== -->
+<!-- CONTAS A RECEBER -->
+<!-- ===================================== -->
+
+<section id="receber" class="pagina">
+
+    <div class="tituloPagina">
+
+        <h1>Contas a Receber</h1>
+
+        <p>Gerenciamento de clientes e recebimentos.</p>
+
+    </div>
+
+    <div class="formulario">
+
+        <h2>Novo Recebimento</h2>
+
+        <div class="grid">
+
+            <div>
+
+                <label>Cliente</label>
+                <input
+                    type="text"
+                    id="cliente"
+                    placeholder="Nome do cliente">
+
+            </div>
+
+            <div>
+
+                <label>Produto</label>
+                <input
+                    type="text"
+                    id="produto">
+
+            </div>
+
+            <div>
+
+                <label>Valor</label>
+                <input
+                    type="number"
+                    id="valorReceber">
+
+            </div>
+
+            <div>
+
+                <label>Data</label>
+                <input
+                    type="date"
+                    id="dataReceber">
+
+            </div>
+
+            <div>
+
+                <label>Forma de Pagamento</label>
+
+                <select id="formaPagamento">
+
+                    <option>PIX</option>
+                    <option>Dinheiro</option>
+                    <option>Cartão</option>
+                    <option>Boleto</option>
+                    <option>Transferência</option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>Status</label>
+
+                <select id="statusReceber">
+
+                    <option>Recebido</option>
+                    <option>Pendente</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button id="btnReceber">
+
+            Salvar Recebimento
+
+        </button>
+
+    </div>
+
+    <div class="filtros">
+
+        <input
+            type="text"
+            placeholder="Pesquisar Cliente">
+
+        <select>
+
+            <option>Todos</option>
+            <option>Recebido</option>
+            <option>Pendente</option>
+
+        </select>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Cliente</th>
+                <th>Produto</th>
+                <th>Valor</th>
+                <th>Data</th>
+                <th>Pagamento</th>
+                <th>Status</th>
+                <th>Ações</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tabelaReceber">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CONTAS A PAGAR -->
+<!-- ===================================== -->
+
+<section id="pagar" class="pagina">
+
+    <div class="tituloPagina">
+
+        <h1>Contas a Pagar</h1>
+
+        <p>Controle das despesas da empresa.</p>
+
+    </div>
+
+    <div class="formulario">
+
+        <h2>Nova Despesa</h2>
+
+        <div class="grid">
+
+            <div>
+
+                <label>Fornecedor</label>
+
+                <input
+                    type="text"
+                    id="fornecedor">
+
+            </div>
+
+            <div>
+
+                <label>Categoria</label>
+
+                <select id="categoria">
+
+                    <option>Matéria-prima</option>
+                    <option>Energia</option>
+                    <option>Transporte</option>
+                    <option>Marketing</option>
+                    <option>Funcionários</option>
+                    <option>Outros</option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>Descrição</label>
+
+                <input
+                    type="text"
+                    id="descricao">
+
+            </div>
+
+            <div>
+
+                <label>Valor</label>
+
+                <input
+                    type="number"
+                    id="valorPagar">
+
+            </div>
+
+            <div>
+
+                <label>Vencimento</label>
+
+                <input
+                    type="date"
+                    id="vencimento">
+
+            </div>
+
+            <div>
+
+                <label>Status</label>
+
+                <select id="statusPagar">
+
+                    <option>Pago</option>
+                    <option>Pendente</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button id="btnPagar">
+
+            Salvar Despesa
+
+        </button>
+
+    </div>
+
+    <div class="filtros">
+
+        <input
+            type="text"
+            placeholder="Pesquisar fornecedor">
+
+        <select>
+
+            <option>Todos</option>
+            <option>Pago</option>
+            <option>Pendente</option>
+
+        </select>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Fornecedor</th>
+                <th>Categoria</th>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th>Vencimento</th>
+                <th>Status</th>
+                <th>Ações</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tabelaPagar">
+
+        </tbody>
+
+    </table>
+
+</section>
+<!-- ===================================== -->
+<!-- PRODUÇÃO -->
+<!-- ===================================== -->
+
+<section id="producao" class="pagina">
+
+    <div class="tituloPagina">
+
+        <h1>Custos de Produção</h1>
+
+        <p>Controle dos custos de fabricação dos jogos recicláveis.</p>
+
+    </div>
+
+    <div class="formulario">
+
+        <h2>Novo Produto</h2>
+
+        <div class="grid">
+
+            <div>
+                <label>Nome do Jogo</label>
+                <input type="text" id="nomeJogo">
+            </div>
+
+            <div>
+                <label>Quantidade Produzida</label>
+                <input type="number" id="quantidade">
+            </div>
+
+            <div>
+                <label>Material Utilizado</label>
+                <input type="text" id="material">
+            </div>
+
+            <div>
+                <label>Quantidade do Material</label>
+                <input type="number" id="qtdMaterial">
+            </div>
+
+            <div>
+                <label>Valor Unitário</label>
+                <input type="number" id="valorMaterial">
+            </div>
+
+            <div>
+                <label>Mão de Obra</label>
+                <input type="number" id="maoObra">
+            </div>
+
+            <div>
+                <label>Energia Elétrica</label>
+                <input type="number" id="energia">
+            </div>
+
+            <div>
+                <label>Transporte</label>
+                <input type="number" id="transporte">
+            </div>
+
+            <div>
+                <label>Embalagem</label>
+                <input type="number" id="embalagem">
+            </div>
+
+            <div>
+                <label>Outros Custos</label>
+                <input type="number" id="outros">
+            </div>
+
+            <div>
+                <label>Preço de Venda</label>
+                <input type="number" id="precoVenda">
+            </div>
+
+        </div>
+
+        <button id="btnProduto">
+
+            Cadastrar Produto
+
+        </button>
+
+    </div>
+
+    <div class="cardsProducao">
+
+        <div class="cardResumo">
+            <h3>Custo Total</h3>
+            <h2 id="custoTotal">R$ 0,00</h2>
+        </div>
+
+        <div class="cardResumo">
+            <h3>Custo por Unidade</h3>
+            <h2 id="custoUnidade">R$ 0,00</h2>
+        </div>
+
+        <div class="cardResumo">
+            <h3>Lucro Estimado</h3>
+            <h2 id="lucroEstimado">R$ 0,00</h2>
+        </div>
+
+        <div class="cardResumo">
+            <h3>Margem de Lucro</h3>
+            <h2 id="margemLucro">0%</h2>
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Jogo</th>
+                <th>Qtd.</th>
+                <th>Custo</th>
+                <th>Venda</th>
+                <th>Lucro</th>
+                <th>Ações</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tabelaProdutos">
+
+        </tbody>
+
+    </table>
+
+    <h2>Materiais Recicláveis Utilizados</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Material</th>
+                <th>Categoria</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr><td>Papelão reciclado</td><td>Papel</td></tr>
+            <tr><td>Papel reciclado</td><td>Papel</td></tr>
+            <tr><td>Madeira reaproveitada</td><td>Madeira</td></tr>
+            <tr><td>Plástico reciclado</td><td>Plástico</td></tr>
+            <tr><td>Tampinhas plásticas</td><td>Plástico</td></tr>
+            <tr><td>Garrafas PET</td><td>Plástico</td></tr>
+            <tr><td>Tinta ecológica</td><td>Pintura</td></tr>
+            <tr><td>Cola ecológica</td><td>Acabamento</td></tr>
+            <tr><td>Embalagem reciclável</td><td>Embalagem</td></tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- ===================================== -->
+<!-- RELATÓRIOS -->
+<!-- ===================================== -->
+
+<section id="relatorios" class="pagina">
+
+    <div class="tituloPagina">
+
+        <h1>Relatórios Financeiros</h1>
+
+        <p>Resumo geral das informações da empresa.</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Receita Total</h3>
+            <h2 id="relReceita">R$ 0,00</h2>
+        </div>
+
+        <div class="card">
+            <h3>Despesas Totais</h3>
+            <h2 id="relDespesa">R$ 0,00</h2>
+        </div>
+
+        <div class="card">
+            <h3>Lucro Líquido</h3>
+            <h2 id="relLucro">R$ 0,00</h2>
+        </div>
+
+        <div class="card">
+            <h3>Custo Produção</h3>
+            <h2 id="relProducao">R$ 0,00</h2>
+        </div>
+
+    </div>
+
+    <div class="graficos">
+
+        <div class="grafico">
+
+            <canvas id="graficoRelatorio1"></canvas>
+
+        </div>
+
+        <div class="grafico">
+
+            <canvas id="graficoRelatorio2"></canvas>
+
+        </div>
+
+    </div>
+
+    <div class="acoesRelatorio">
+
+        <button id="pdf">
+
+            Exportar PDF
+
+        </button>
+
+        <button id="excel">
+
+            Exportar Excel
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CONFIGURAÇÕES -->
+<!-- ===================================== -->
+
+<section id="configuracoes" class="pagina">
+
+    <div class="tituloPagina">
+
+        <h1>Configurações</h1>
+
+    </div>
+
+    <div class="config">
+
+        <label>Nome da Empresa</label>
+
+        <input
+            type="text"
+            value="Nexus Infinity">
+
+        <label>Email Financeiro</label>
+
+        <input
+            type="email"
+            placeholder="financeiro@nexusinfinity.com">
+
+        <label>Moeda</label>
+
+        <select>
+
+            <option>Real (R$)</option>
+
+        </select>
+
+        <button>
+
+            Salvar Configurações
+
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
